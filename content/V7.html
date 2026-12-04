@@ -117,6 +117,30 @@
       border: 1px solid var(--border-subtle);
     }
 
+    /* 圖片下方長型按鈕 */
+    .pnl-btn {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 18px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: var(--brand-green);
+      border: 1px solid var(--brand-green);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .pnl-btn:hover {
+      color: #ffffff;
+      background-color: #143326;
+      border-bottom-color: #143326;
+      transform: translateY(-1px);
+    }
+
     @media (max-width: 520px) {
       body {
         margin: 40px auto;
@@ -153,6 +177,7 @@
         <a href="https://vaults-analyser.com/detail/alltime/0x9ef674e759e517e91eae462dabbb137cbc8e4ecd" target="_blank" rel="noopener">Vault performance</a>
       </p>
       <img src="../images/value.png" alt="V7 Capital Vault Performance" class="showcase-img" loading="lazy">
+      <a href="pnl.html" class="pnl-btn">查看每日損益日曆（PnL Calendar）→</a>
     </div>
   </main>
 
