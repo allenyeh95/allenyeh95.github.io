@@ -117,11 +117,32 @@
       border: 1px solid var(--border-subtle);
     }
 
+    /* 圖片下方引言區塊 */
+    .quote-block {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--brand-green);
+      background-color: #fafafa;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.925rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .quote-block p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .quote-block p + p {
+      margin-top: 6px;
+    }
+
     /* 圖片下方長型按鈕 */
     .pnl-btn {
       display: block;
       width: 100%;
-      margin-top: 14px;
+      margin-top: 16px;
       padding: 12px 18px;
       text-align: center;
       font-size: 0.95rem;
@@ -177,7 +198,11 @@
         <a href="https://vaults-analyser.com/detail/alltime/0x9ef674e759e517e91eae462dabbb137cbc8e4ecd" target="_blank" rel="noopener">Vault performance</a>
       </p>
       <img src="../images/value.png" alt="V7 Capital Vault Performance" class="showcase-img" loading="lazy">
-      <a href="pnl.html" class="pnl-btn"> PnL Calendar →</a>
+      <div class="quote-block">
+        <p>1.設有伏藏千億餘，以貪愛心無厭足；猶如大海吞眾流，如斯愚人最為貪</p>
+        <p>2.越不在意越容易得到</p>
+      </div>
+      <a href="pnl.html" class="pnl-btn">PnL Calendar →</a>
     </div>
   </main>
 
