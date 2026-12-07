@@ -37,15 +37,6 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      justify-content: space-between;
-    }
-
-    .source-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      flex: 1 1 320px;
     }
 
     .btn {
@@ -63,32 +54,6 @@
     .btn:hover {
       background-color: #323e48;
       border-color: #4f6070;
-    }
-
-    .btn.primary {
-      background-color: #1c3d34;
-      border-color: #1ecb82;
-      color: #1ecb82;
-    }
-
-    .btn.primary:hover {
-      background-color: #234d42;
-    }
-
-    .api-input {
-      background-color: #15191d;
-      color: #ffffff;
-      border: 1px solid #323c46;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 13px;
-      min-width: 200px;
-      flex: 1;
-    }
-
-    .api-input:focus {
-      outline: none;
-      border-color: #1ecb82;
     }
 
     .status-text {
@@ -237,63 +202,6 @@
       color: #ffffff;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #1f252b;
-      border: 1px solid #323c46;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 520px;
-      padding: 18px;
-    }
-
-    .modal-title {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .modal-hint {
-      font-size: 12px;
-      color: #8b949e;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-
-    .csv-textarea {
-      width: 100%;
-      height: 160px;
-      background: #15191d;
-      color: #ffffff;
-      border: 1px solid #323c46;
-      border-radius: 8px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      margin-bottom: 12px;
-      resize: vertical;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
     @media (max-width: 520px) {
       .days-grid {
         gap: 6px;
@@ -311,25 +219,11 @@
 
   <div class="calendar-container">
     <div class="source-toolbar">
-      <div class="source-group">
-        <label class="btn" for="csvFileInput">匯入 CSV</label>
-        <input type="file" id="csvFileInput" accept=".csv,text/csv" hidden />
-        <button class="btn" id="openPasteBtn" type="button">貼上 CSV</button>
-        <button class="btn" id="resetDefaultBtn" type="button">預設資料</button>
-      </div>
-
-      <div class="source-group">
-        <input
-          type="url"
-          id="apiUrlInput"
-          class="api-input"
-          placeholder="輸入 JSON / API 網址（可選）"
-        />
-        <button class="btn primary" id="loadApiBtn" type="button">載入 API</button>
-      </div>
+      <label class="btn" for="csvFileInput">匯入 CSV</label>
+      <input type="file" id="csvFileInput" accept=".csv,text/csv" hidden />
 
       <div class="status-text" id="statusText">
-        已載入 trade_history 預設資料（2026-01-26 至 2026-12-03，共 155 個交易日；正數綠色、負數紅色）
+        尚未匯入資料，請點擊「匯入 CSV」載入交易紀錄
       </div>
     </div>
 
@@ -359,185 +253,8 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="pasteModal">
-    <div class="modal-box">
-      <div class="modal-title">貼上交易紀錄 CSV</div>
-      <div class="modal-hint">
-        支援 <code>time,coin,dir,px,sz,ntl,fee,closedPnl</code> 格式，或兩欄 <code>YYYY-MM-DD,數值</code>；同一天有多筆會自動累加。
-      </div>
-      <textarea class="csv-textarea" id="csvTextarea">time,coin,dir,px,sz,ntl,fee,closedPnl
-2026/12/3 21:55:39,ZRO,Close Long,0.94142,21.6,20.334672,0.00915,0.381162</textarea>
-      <div class="modal-actions">
-        <button class="btn" id="closePasteBtn" type="button">取消</button>
-        <button class="btn primary" id="applyPasteBtn" type="button">套用資料</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const DEFAULT_TRADES = {
-      "2026-01-26": 6.53,
-      "2026-01-27": 2.37,
-      "2026-01-28": -12.86,
-      "2026-01-29": -26.18,
-      "2026-01-30": -162.88,
-      "2026-01-31": -5.39,
-      "2026-02-01": -53.40,
-      "2026-02-02": -12.68,
-      "2026-02-03": -7.24,
-      "2026-02-04": -2.74,
-      "2026-02-05": 6.26,
-      "2026-02-06": 2.09,
-      "2026-02-07": -2.23,
-      "2026-02-08": -13.38,
-      "2026-02-09": -17.34,
-      "2026-02-10": -6.34,
-      "2026-02-11": -17.30,
-      "2026-02-12": 10.60,
-      "2026-02-13": -4.64,
-      "2026-02-14": -0.47,
-      "2026-02-15": -13.07,
-      "2026-02-16": 1.65,
-      "2026-02-17": -5.31,
-      "2026-02-18": 1.54,
-      "2026-02-19": 0.96,
-      "2026-02-20": -27.20,
-      "2026-02-21": 20.13,
-      "2026-02-22": -7.31,
-      "2026-02-23": -3.19,
-      "2026-02-24": -11.44,
-      "2026-02-25": -3.15,
-      "2026-02-26": -6.48,
-      "2026-02-27": -1.52,
-      "2026-02-28": -15.32,
-      "2026-03-01": -3.28,
-      "2026-03-02": -17.85,
-      "2026-03-03": -14.70,
-      "2026-03-04": -6.10,
-      "2026-03-05": -20.89,
-      "2026-03-06": 12.26,
-      "2026-03-07": 4.94,
-      "2026-03-08": 16.58,
-      "2026-03-09": 12.69,
-      "2026-03-10": 6.46,
-      "2026-03-11": 7.72,
-      "2026-03-12": -5.06,
-      "2026-03-13": 14.37,
-      "2026-03-14": 1.32,
-      "2026-03-15": -2.79,
-      "2026-03-16": 2.97,
-      "2026-03-17": -10.35,
-      "2026-03-18": -20.38,
-      "2026-03-19": -30.52,
-      "2026-03-20": -6.17,
-      "2026-03-21": -37.27,
-      "2026-03-22": 10.77,
-      "2026-03-23": -5.24,
-      "2026-03-29": 2.66,
-      "2026-04-01": -2.41,
-      "2026-04-02": -1.51,
-      "2026-04-03": -0.94,
-      "2026-04-05": -23.09,
-      "2026-04-06": -4.64,
-      "2026-04-07": -119.50,
-      "2026-04-08": -0.34,
-      "2026-05-03": 0.42,
-      "2026-05-04": -0.04,
-      "2026-06-05": 0.04,
-      "2026-06-07": 1.54,
-      "2026-06-08": -11.09,
-      "2026-06-09": 16.43,
-      "2026-06-10": -6.92,
-      "2026-06-11": 5.34,
-      "2026-06-12": -10.89,
-      "2026-06-13": 8.98,
-      "2026-06-14": 4.92,
-      "2026-06-15": 11.15,
-      "2026-06-16": 5.87,
-      "2026-06-17": -17.34,
-      "2026-06-18": -1.16,
-      "2026-06-19": 8.75,
-      "2026-06-20": -5.66,
-      "2026-06-21": 2.55,
-      "2026-06-22": 6.42,
-      "2026-06-23": 7.50,
-      "2026-06-24": -7.99,
-      "2026-06-25": 8.81,
-      "2026-07-07": 11.79,
-      "2026-07-08": -0.82,
-      "2026-07-10": 6.08,
-      "2026-07-11": -1.14,
-      "2026-07-12": 1.50,
-      "2026-07-13": 1.07,
-      "2026-07-14": -14.70,
-      "2026-07-16": -1.15,
-      "2026-07-17": 0.16,
-      "2026-07-19": -0.25,
-      "2026-07-20": 0.40,
-      "2026-08-03": 2.59,
-      "2026-08-05": 0.08,
-      "2026-08-06": 2.40,
-      "2026-08-07": -2.47,
-      "2026-08-09": -3.19,
-      "2026-08-10": 1.98,
-      "2026-08-11": -3.99,
-      "2026-08-12": -5.70,
-      "2026-08-13": -4.22,
-      "2026-08-14": 1.81,
-      "2026-08-16": 2.27,
-      "2026-08-17": 1.07,
-      "2026-08-18": -121.03,
-      "2026-08-19": -10.75,
-      "2026-08-20": 1.32,
-      "2026-08-21": 2.43,
-      "2026-08-23": -4.19,
-      "2026-09-09": -34.23,
-      "2026-09-12": 9.67,
-      "2026-10-16": 8.07,
-      "2026-10-17": 6.67,
-      "2026-10-18": 11.71,
-      "2026-10-19": 9.10,
-      "2026-10-20": 11.77,
-      "2026-10-21": 10.67,
-      "2026-10-22": 10.50,
-      "2026-10-23": 7.15,
-      "2026-10-25": -0.24,
-      "2026-11-01": -5.33,
-      "2026-11-02": 10.42,
-      "2026-11-03": 20.52,
-      "2026-11-04": -1521.48,
-      "2026-11-05": -70.72,
-      "2026-11-06": -46.84,
-      "2026-11-07": -2.47,
-      "2026-11-08": 15.86,
-      "2026-11-09": -4.55,
-      "2026-11-10": -26.52,
-      "2026-11-11": -17.34,
-      "2026-11-12": 13.79,
-      "2026-11-13": 14.37,
-      "2026-11-14": 26.86,
-      "2026-11-15": 17.64,
-      "2026-11-16": 23.09,
-      "2026-11-17": -4.34,
-      "2026-11-18": 12.16,
-      "2026-11-19": 9.71,
-      "2026-11-20": -83.02,
-      "2026-11-21": 74.26,
-      "2026-11-22": 33.32,
-      "2026-11-23": 8.83,
-      "2026-11-24": -20.69,
-      "2026-11-25": -12.64,
-      "2026-11-26": 30.60,
-      "2026-11-27": 6.40,
-      "2026-11-28": 4.25,
-      "2026-11-29": 13.64,
-      "2026-11-30": 2.51,
-      "2026-12-01": 14.19,
-      "2026-12-02": -41.34,
-      "2026-12-03": 7.27
-    };
-
-    let dailyPnlMap = normalizeRecords(DEFAULT_TRADES);
+    let dailyPnlMap = {};
     let currentYear = 2026;
     let currentMonth = 12;
 
@@ -741,64 +458,7 @@
       e.target.value = "";
     });
 
-    const pasteModal = document.getElementById("pasteModal");
-    document.getElementById("openPasteBtn").addEventListener("click", () => {
-      pasteModal.classList.add("open");
-    });
-    document.getElementById("closePasteBtn").addEventListener("click", () => {
-      pasteModal.classList.remove("open");
-    });
-    document.getElementById("applyPasteBtn").addEventListener("click", () => {
-      const text = document.getElementById("csvTextarea").value;
-      const rows = parseCsvText(text);
-      if (rows.length === 0) {
-        setStatus("貼上的 CSV 內容無效，請檢查日期與數值格式", "error");
-        pasteModal.classList.remove("open");
-        return;
-      }
-      dailyPnlMap = normalizeRecords(rows);
-      pasteModal.classList.remove("open");
-      setStatus(`已套用貼上的 CSV 資料（共 ${rows.length} 筆紀錄）`, "ok");
-      jumpToDateIfAvailable(dailyPnlMap);
-    });
-
-    document.getElementById("loadApiBtn").addEventListener("click", async () => {
-      const url = document.getElementById("apiUrlInput").value.trim();
-      if (!url) {
-        setStatus("請先輸入 JSON 檔或 API 網址", "error");
-        return;
-      }
-      setStatus("正在載入外部資料...", "");
-      try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        const payload = json?.data ?? json;
-        const normalized = normalizeRecords(payload);
-        const count = Object.keys(normalized).length;
-        if (count === 0) throw new Error("API 回傳中找不到可辨識的日期與損益欄位");
-        dailyPnlMap = normalized;
-        setStatus(`已從 API 載入 ${count} 天的損益資料`, "ok");
-        jumpToDateIfAvailable(dailyPnlMap);
-      } catch (err) {
-        setStatus(`載入失敗：${err.message}（若為外部 API，需伺服器支援 CORS）`, "error");
-      }
-    });
-
-    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
-      dailyPnlMap = normalizeRecords(DEFAULT_TRADES);
-      currentYear = 2026;
-      currentMonth = 12;
-      setStatus("已還原為 trade_history 預設資料", "ok");
-      renderCalendar(currentYear, currentMonth);
-    });
-
     renderCalendar(currentYear, currentMonth);
-  </script>
-</body>
-</html>
-
-    
   </script>
 </body>
 </html>
