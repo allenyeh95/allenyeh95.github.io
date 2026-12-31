@@ -343,23 +343,35 @@
     function renderMonthSummary(year, month, monthStr) {
       let totalPnl = 0;
       let activeDays = 0;
-      let winDays = 0;
+      let grossProfit = 0;
+      let grossLoss = 0;
 
       Object.entries(dailyPnlMap).forEach(([dateKey, val]) => {
         if (dateKey.startsWith(`${year}-${monthStr}-`)) {
           totalPnl = Number((totalPnl + val).toFixed(2));
           activeDays++;
-          if (val > 0) winDays++;
+          if (val > 0) grossProfit = Number((grossProfit + val).toFixed(2));
+          if (val < 0) grossLoss = Number((grossLoss + Math.abs(val)).toFixed(2));
         }
       });
 
       const pnlClass = totalPnl > 0 ? "summary-profit" : totalPnl < 0 ? "summary-loss" : "";
-      const winRate = activeDays > 0 ? Math.round((winDays / activeDays) * 100) : 0;
+      let pfText = "—";
+      let pfClass = "";
+
+      if (grossLoss > 0) {
+        const pf = grossProfit / grossLoss;
+        pfText = pf.toFixed(2);
+        pfClass = pf > 1 ? "summary-profit" : pf < 1 ? "summary-loss" : "";
+      } else if (grossProfit > 0) {
+        pfText = "∞";
+        pfClass = "summary-profit";
+      }
 
       monthSummaryEl.innerHTML = `
         <span>當月損益：<strong class="${pnlClass}">${formatAmount(totalPnl)}</strong></span>
         <span>交易天數：<strong>${activeDays}</strong> 天</span>
-        <span>勝率：<strong>${winRate}%</strong>（${winDays}/${activeDays}）</span>
+        <span>獲利因子：<strong class="${pfClass}">${pfText}</strong></span>
       `;
     }
 
@@ -462,3 +474,4 @@
   </script>
 </body>
 </html>
+>
