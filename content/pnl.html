@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -228,9 +228,9 @@
     </div>
 
     <div class="calendar-header">
-      <button class="nav-btn" id="prevMonth" aria-label="上個月">&#9664;</button>
+      <button class="nav-btn" id="prevMonth" aria-label="Previous month">&#9664;</button>
       <div class="month-title" id="monthTitle">2026-12</div>
-      <button class="nav-btn" id="nextMonth" aria-label="下個月">&#9654;</button>
+      <button class="nav-btn" id="nextMonth" aria-label="Next month">&#9654;</button>
     </div>
 
     <div class="month-summary" id="monthSummary"></div>
@@ -369,9 +369,9 @@
       }
 
       monthSummaryEl.innerHTML = `
-        <span>當月損益：<strong class="${pnlClass}">${formatAmount(totalPnl)}</strong></span>
-        <span>交易天數：<strong>${activeDays}</strong> 天</span>
-        <span>獲利因子：<strong class="${pfClass}">${pfText}</strong></span>
+        <span>Monthly PnL: <strong class="${pnlClass}">${formatAmount(totalPnl)}</strong></span>
+        <span>Active Days: <strong>${activeDays}</strong></span>
+        <span>Profit Factor: <strong class="${pfClass}">${pfText}</strong></span>
       `;
     }
 
@@ -459,11 +459,11 @@
       reader.onload = () => {
         const rows = parseCsvText(String(reader.result || ""));
         if (rows.length === 0) {
-          setStatus("CSV 沒有解析出有效日期與損益資料，請確認欄位格式", "error");
+          setStatus("No valid date and PnL rows found in CSV. Please check the column format.", "error");
           return;
         }
         dailyPnlMap = normalizeRecords(rows);
-        setStatus(`已載入 CSV 檔案「${file.name}」（共 ${rows.length} 筆紀錄）`, "ok");
+        setStatus(`Loaded CSV "${file.name}" (${rows.length} records)`, "ok");
         jumpToDateIfAvailable(dailyPnlMap);
       };
       reader.readAsText(file);
@@ -474,4 +474,3 @@
   </script>
 </body>
 </html>
->
